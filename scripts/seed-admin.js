@@ -1,0 +1,4 @@
+import {connectDb,col,doc,closeDb} from '../src/db.js';
+import {hashPassword} from '../src/security.js';
+import {email,password} from '../src/http.js';
+try{const e=email.parse(process.env.ADMIN_EMAIL),p=password.parse(process.env.ADMIN_PASSWORD);if(p==='change-this-admin-password-123')throw Error('Set a new ADMIN_PASSWORD in .env before seeding');await connectDb();const existing=await col('users').findOne({email:e});if(existing){if(existing.role!=='ADMIN')throw Error('Email already belongs to non-admin account');console.log('Admin already exists; password unchanged.');}else{await col('users').insertOne(doc({name:'Platform Administrator',email:e,passwordHash:await hashPassword(p),role:'ADMIN',companyId:null,active:true}));console.log('Admin created:',e);}}catch(e){console.error(e.message);process.exitCode=1;}finally{await closeDb();}

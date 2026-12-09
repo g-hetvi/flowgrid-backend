@@ -1,0 +1,16 @@
+import {randomUUID} from 'node:crypto';
+import {connectDb,col,now,closeDb} from './db.js';
+import {openRabbit,QUEUE,dispatchOne,executeMatching} from './services/jobs.js';
+const workerId=randomUUID();let stopping=false,channel,conn,heartbeat,dispatcher,dispatching=false,recovery;
+async function tick(){await col('workers').updateOne({_id:workerId},{$set:{heartbeatAt:now(),type:'MATCHING',status:'ONLINE'}},{upsert:true});}
+async function recover(){// Expired running lease is retried automatically by re-queuing the job with a new attempt.
+  await col('jobs').updateMany({status:'RUNNING',runLease:{$lt:now()},attempt:{$lt:5}},{$set:{status:'QUEUED',dispatchState:'PENDING',updatedAt:now()},$inc:{attempt:1},$unset:{runLease:'',workerId:''}});
+  await col('jobs').updateMany({status:'RUNNING',runLease:{$lt:now()},attempt:{$gte:5}},{$set:{status:'FAILED',error:'Worker lease expired repeatedly',updatedAt:now()},$unset:{runLease:'',workerId:''}});
+}
+async function processMessage(msg){if(!msg)return;let input;try{input=JSON.parse(msg.content.toString());}catch{channel.reject(msg,false);return;}try{
+  const job=await col('jobs').findOneAndUpdate({_id:input.jobId,attempt:input.attempt,status:'QUEUED'},{$set:{status:'RUNNING',runLease:new Date(Date.now()+120000),workerId,startedAt:now(),updatedAt:now()}},{returnDocument:'after'});if(!job){channel.ack(msg);return;}
+  try{const results=await executeMatching(job);await col('jobs').updateOne({_id:job._id,attempt:job.attempt,status:'RUNNING',workerId},{$set:{status:'COMPLETED',results,completedAt:now(),updatedAt:now()},$unset:{runLease:'',error:''}});}catch(e){await col('jobs').updateOne({_id:job._id,attempt:job.attempt,status:'RUNNING',workerId},{$set:{status:'FAILED',error:'Matching failed; check parcel and capacity eligibility or retry.',updatedAt:now()},$unset:{runLease:''}});console.error('Matching job failed:',e.message);}channel.ack(msg);
+}catch(e){console.error('Worker database error:',e.message);try{channel.nack(msg,false,true);}catch{} await shutdown(1);}}
+async function shutdown(code=0){if(stopping)return;stopping=true;clearInterval(heartbeat);clearInterval(dispatcher);clearInterval(recovery);try{await col('workers').updateOne({_id:workerId},{$set:{status:'OFFLINE',heartbeatAt:now()}});await conn?.close();await closeDb();}catch{}process.exit(code);}
+async function main(){await connectDb();conn=await openRabbit();conn.on('close',()=>{if(!stopping)void shutdown(1);});channel=await conn.createConfirmChannel();channel.on('error',e=>console.error('Worker channel:',e.message));channel.on('close',()=>{if(!stopping)void shutdown(1);});await channel.assertQueue(QUEUE,{durable:true});await channel.prefetch(1);await tick();await recover();await channel.consume(QUEUE,msg=>{void processMessage(msg);},{noAck:false});heartbeat=setInterval(()=>tick().catch(e=>console.error(e.message)),5000);recovery=setInterval(()=>recover().catch(e=>console.error(e.message)),15000);dispatcher=setInterval(async()=>{if(dispatching||stopping)return;dispatching=true;try{for(let i=0;i<20&&await dispatchOne(channel);i++);}catch(e){console.error('Dispatch failed:',e.message);}finally{dispatching=false;}},1000);console.log('FlowGrid matching worker ready:',workerId);}
+process.on('SIGINT',()=>void shutdown());process.on('SIGTERM',()=>void shutdown());main().catch(e=>{console.error(e);void shutdown(1);});

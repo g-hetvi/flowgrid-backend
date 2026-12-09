@@ -1,0 +1,440 @@
+[
+  {
+    "method": "GET",
+    "path": "/api/admin/dashboard",
+    "role": "ADMIN",
+    "description": "Overall platform statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/dashboard/parcel-statistics",
+    "role": "ADMIN",
+    "description": "Platform parcel statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/dashboard/company-statistics",
+    "role": "ADMIN",
+    "description": "Courier company statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/dashboard/recent-activities",
+    "role": "ADMIN",
+    "description": "Recent platform activities"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/companies",
+    "role": "ADMIN",
+    "description": "List registered companies"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/companies/{id}",
+    "role": "ADMIN",
+    "description": "Company details"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/admin/companies/{id}/approve",
+    "role": "ADMIN",
+    "description": "Approve pending company"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/admin/companies/{id}/reject",
+    "role": "ADMIN",
+    "description": "Reject pending company"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/admin/companies/{id}/status",
+    "role": "ADMIN",
+    "description": "Activate or deactivate approved company"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/parcels",
+    "role": "ADMIN",
+    "description": "View all platform parcels"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/parcels/statistics",
+    "role": "ADMIN",
+    "description": "Platform parcel statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/parcels/{id}",
+    "role": "ADMIN",
+    "description": "View parcel details"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/handovers",
+    "role": "ADMIN",
+    "description": "All platform handover requests"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/handovers/statistics",
+    "role": "ADMIN",
+    "description": "Platform handover statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/handovers/{id}",
+    "role": "ADMIN",
+    "description": "Handover details (read-only)"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/network/companies",
+    "role": "ADMIN",
+    "description": "Network company locations (address data)"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/network/hubs",
+    "role": "ADMIN",
+    "description": "Route hubs derived from active capacities"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/network/zones",
+    "role": "ADMIN",
+    "description": "Delivery zones derived from route destinations"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/network/capacities",
+    "role": "ADMIN",
+    "description": "Network capacity inventory"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/users",
+    "role": "ADMIN",
+    "description": "List platform users"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/users/{id}",
+    "role": "ADMIN",
+    "description": "User details"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/admin/users/{id}/role",
+    "role": "ADMIN",
+    "description": "Change another user role and revoke sessions"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/admin/users/{id}/status",
+    "role": "ADMIN",
+    "description": "Activate/deactivate another user"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/analytics",
+    "role": "ADMIN",
+    "description": "Overall platform analytics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/analytics/deliveries",
+    "role": "ADMIN",
+    "description": "Delivery performance"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/analytics/companies",
+    "role": "ADMIN",
+    "description": "Company performance"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/analytics/capacity",
+    "role": "ADMIN",
+    "description": "Capacity utilization"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/reports/export",
+    "role": "ADMIN",
+    "description": "Download CSV report"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/monitoring/health",
+    "role": "ADMIN",
+    "description": "Check database, RabbitMQ and worker health"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/monitoring/workers",
+    "role": "ADMIN",
+    "description": "Worker heartbeats"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/monitoring/queues",
+    "role": "ADMIN",
+    "description": "Live RabbitMQ queue metrics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/monitoring/jobs",
+    "role": "ADMIN",
+    "description": "Background jobs"
+  },
+  {
+    "method": "GET",
+    "path": "/api/admin/monitoring/jobs/failed",
+    "role": "ADMIN",
+    "description": "Failed background jobs"
+  },
+  {
+    "method": "POST",
+    "path": "/api/admin/monitoring/jobs/{id}/retry",
+    "role": "ADMIN",
+    "description": "Retry failed matching job"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/register",
+    "role": "PUBLIC",
+    "description": "Register courier company"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/login",
+    "role": "PUBLIC",
+    "description": "Login user or admin"
+  },
+  {
+    "method": "GET",
+    "path": "/api/auth/me",
+    "role": "ANY",
+    "description": "Get logged-in user details"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/forgot-password",
+    "role": "PUBLIC",
+    "description": "Request password reset"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/reset-password",
+    "role": "PUBLIC",
+    "description": "Reset password with one-time token"
+  },
+  {
+    "method": "POST",
+    "path": "/api/auth/logout",
+    "role": "ANY",
+    "description": "Logout and revoke bearer session"
+  },
+  {
+    "method": "POST",
+    "path": "/api/capacities",
+    "role": "COMPANY",
+    "description": "Add own delivery capacity"
+  },
+  {
+    "method": "GET",
+    "path": "/api/capacities",
+    "role": "COMPANY",
+    "description": "List own capacities"
+  },
+  {
+    "method": "GET",
+    "path": "/api/capacities/available",
+    "role": "COMPANY",
+    "description": "Find active partner capacity"
+  },
+  {
+    "method": "GET",
+    "path": "/api/capacities/{id}",
+    "role": "COMPANY",
+    "description": "Capacity details"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/capacities/{id}",
+    "role": "COMPANY",
+    "description": "Update own capacity"
+  },
+  {
+    "method": "DELETE",
+    "path": "/api/capacities/{id}",
+    "role": "COMPANY",
+    "description": "Remove unbooked own capacity"
+  },
+  {
+    "method": "GET",
+    "path": "/api/dashboard",
+    "role": "COMPANY",
+    "description": "Company dashboard statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/dashboard/recent-activities",
+    "role": "COMPANY",
+    "description": "Recent company activities"
+  },
+  {
+    "method": "GET",
+    "path": "/api/dashboard/parcel-statistics",
+    "role": "COMPANY",
+    "description": "Company parcel statistics"
+  },
+  {
+    "method": "GET",
+    "path": "/api/companies/me",
+    "role": "COMPANY",
+    "description": "Own company details"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/companies/me",
+    "role": "COMPANY",
+    "description": "Update own company profile"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/companies/me/password",
+    "role": "COMPANY",
+    "description": "Change password"
+  },
+  {
+    "method": "POST",
+    "path": "/api/handovers",
+    "role": "COMPANY",
+    "description": "Create handover request for a specific capacity"
+  },
+  {
+    "method": "GET",
+    "path": "/api/handovers/incoming",
+    "role": "COMPANY",
+    "description": "Incoming requests"
+  },
+  {
+    "method": "GET",
+    "path": "/api/handovers/outgoing",
+    "role": "COMPANY",
+    "description": "Outgoing requests"
+  },
+  {
+    "method": "GET",
+    "path": "/api/handovers/history",
+    "role": "COMPANY",
+    "description": "Decided handover history"
+  },
+  {
+    "method": "GET",
+    "path": "/api/handovers/{id}",
+    "role": "COMPANY",
+    "description": "Handover details"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/handovers/{id}/accept",
+    "role": "COMPANY",
+    "description": "Accept incoming request and reserve capacity"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/handovers/{id}/reject",
+    "role": "COMPANY",
+    "description": "Reject incoming request"
+  },
+  {
+    "method": "POST",
+    "path": "/api/matching/search",
+    "role": "COMPANY",
+    "description": "Queue matching search for parcel"
+  },
+  {
+    "method": "GET",
+    "path": "/api/matching/{id}",
+    "role": "COMPANY",
+    "description": "Get matching job and results"
+  },
+  {
+    "method": "GET",
+    "path": "/api/matching/{id}/partners",
+    "role": "COMPANY",
+    "description": "Get matched courier companies with eligible capacities"
+  },
+  {
+    "method": "POST",
+    "path": "/api/matching/{id}/request",
+    "role": "COMPANY",
+    "description": "Request handover from a matching result"
+  },
+  {
+    "method": "POST",
+    "path": "/api/parcels",
+    "role": "COMPANY",
+    "description": "Create parcel"
+  },
+  {
+    "method": "GET",
+    "path": "/api/parcels",
+    "role": "COMPANY",
+    "description": "List own and assigned parcels"
+  },
+  {
+    "method": "GET",
+    "path": "/api/parcels/{id}",
+    "role": "COMPANY",
+    "description": "Parcel details"
+  },
+  {
+    "method": "PUT",
+    "path": "/api/parcels/{id}",
+    "role": "COMPANY",
+    "description": "Update editable parcel details"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/parcels/{id}/cancel",
+    "role": "COMPANY",
+    "description": "Cancel parcel before assignment"
+  },
+  {
+    "method": "GET",
+    "path": "/api/parcels/{id}/history",
+    "role": "COMPANY",
+    "description": "Parcel history"
+  },
+  {
+    "method": "GET",
+    "path": "/api/tracking/{parcelId}",
+    "role": "COMPANY",
+    "description": "Parcel tracking details"
+  },
+  {
+    "method": "GET",
+    "path": "/api/tracking/{parcelId}/history",
+    "role": "COMPANY",
+    "description": "Delivery timeline"
+  },
+  {
+    "method": "PATCH",
+    "path": "/api/parcels/{id}/status",
+    "role": "COMPANY",
+    "description": "Update permitted delivery status"
+  },
+  {
+    "method": "POST",
+    "path": "/api/tracking/{parcelId}/events",
+    "role": "COMPANY",
+    "description": "Add manual tracking event"
+  }
+]

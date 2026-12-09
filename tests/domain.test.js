@@ -1,0 +1,11 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {compatible,matchScore,canTransition,canEditParcel,canCancelParcel,parcelScope,handoverScope,csvCell,key} from '../src/domain.js';
+const at=new Date('2030-01-01T10:00:00Z');
+const parcel={ownerCompanyId:'A',origin:' Heilbronn ',destination:'Stuttgart',weightKg:5,size:'MEDIUM',deadline:'2030-01-01T18:00:00Z',status:'CREATED'};
+const capacity={companyId:'B',origin:'heilbronn',destination:'STUTTGART',availableSlots:3,availableWeightKg:15,maxParcelSize:'LARGE',startAt:'2030-01-01T11:00:00Z',endAt:'2030-01-01T13:00:00Z',active:true};
+test('compatible route respects size, weight, availability, deadline and company',()=>{assert.equal(compatible(parcel,capacity,at),true);for(const edit of [{companyId:'A'},{availableSlots:0},{availableWeightKg:4.9},{maxParcelSize:'SMALL'},{active:false},{origin:'Berlin'},{destination:'Munich'},{startAt:'2030-01-01T09:00:00Z'},{endAt:'2030-01-01T19:00:00Z'}])assert.equal(compatible(parcel,{...capacity,...edit},at),false,JSON.stringify(edit));});
+test('matching score prefers earlier completion and available space',()=>{assert.ok(matchScore(parcel,capacity)>matchScore(parcel,{...capacity,endAt:'2030-01-01T17:00:00Z'}));assert.ok(matchScore(parcel,capacity)>matchScore(parcel,{...capacity,availableSlots:1}));});
+test('status transitions prevent bypassing the handover',()=>{assert.equal(canTransition('HANDOVER_PENDING','IN_TRANSIT'),false);assert.equal(canTransition('ASSIGNED','IN_TRANSIT'),true);assert.equal(canTransition('IN_TRANSIT','DELIVERED'),true);assert.equal(canTransition('DELIVERED','IN_TRANSIT'),false);assert.equal(canTransition('CREATED','DELIVERED'),false);assert.equal(canEditParcel({status:'ASSIGNED'}),false);assert.equal(canCancelParcel({status:'HANDOVER_PENDING'}),true);assert.equal(canCancelParcel({status:'ASSIGNED'}),false);});
+test('company scopes distinguish ownership, assignment and handover participants',()=>{assert.deepEqual(parcelScope('A'),{$or:[{ownerCompanyId:'A'},{assignedCompanyId:'A'}]});assert.deepEqual(handoverScope('B'),{$or:[{senderCompanyId:'B'},{receiverCompanyId:'B'}]});});
+test('CSV escaping and formula injection protection',()=>{assert.equal(csvCell('a,b'),'"a,b"');assert.equal(csvCell('a"b'),'"a""b"');assert.equal(csvCell('=2+2'),'"\'=2+2"');assert.equal(key('  NEW   York '),'new york');});

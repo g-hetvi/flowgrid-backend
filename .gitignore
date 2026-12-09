@@ -1,0 +1,16 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+coverage/
+.local-data/
+data/db/
+dist/
+build/
+logs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.zip
